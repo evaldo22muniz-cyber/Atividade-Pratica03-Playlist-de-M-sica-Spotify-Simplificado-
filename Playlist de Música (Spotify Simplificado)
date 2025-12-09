@@ -1,0 +1,46 @@
+class Node:
+    def __init__(self, nome):
+        self.nome = nome
+        self.proxima = None
+        self.anterior = None
+
+
+class Playlist:
+    def __init__(self):
+        self.inicio = None
+        self.fim = None
+
+    def adicionar_musica(self, nome_musica):
+        novo_no = Node(nome_musica)
+
+        # Se a playlist estiver vazia
+        if self.inicio is None:
+            self.inicio = novo_no
+            self.fim = novo_no
+        else:
+            # Conecta o novo nó ao fim da lista
+            self.fim.proxima = novo_no
+            novo_no.anterior = self.fim
+            self.fim = novo_no
+
+        print(f"Música '{nome_musica}' adicionada à playlist.")
+
+    def tocar_playlist(self):
+        if self.inicio is None:
+            print("A playlist está vazia.")
+            return
+
+        atual = self.inicio
+        print("Tocando playlist:")
+        while atual is not None:
+            print(f"- {atual.nome}")
+            atual = atual.proxima
+
+
+# Exemplo de uso
+playlist = Playlist()
+playlist.adicionar_musica("Imagine")
+playlist.adicionar_musica("Bohemian Rhapsody")
+playlist.adicionar_musica("Hotel California")
+
+playlist.tocar_playlist()
